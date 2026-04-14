@@ -1,0 +1,66 @@
+# Vault Network Challenge
+
+## Overview
+
+This project extracts affiliate performance data from an AWS QuickSight dashboard and outputs it into a structured JSON file (`output.json`).
+
+The extracted fields include:
+
+- date (YYYY-MM-DD)
+- code (affiliate code)
+- registrations (integer)
+- ftds (integer)
+- state (US state code)
+
+The data is captured by intercepting WebSocket traffic from the dashboard using browser automation.
+
+## Installation
+
+### Prerequisites
+- Python 3.8 or higher
+- pip (Python package manager)
+
+### Steps
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd vault_network
+```
+
+2. Install dependencies:
+```bash
+pip install playwright
+playwright install
+```
+
+## Running the Script
+
+1. Configure any necessary settings in the config file (if applicable)
+
+2. Run the main script:
+```bash
+python intercept_response.py
+```
+
+3. A browser window will open.
+
+4. Log in using the provided credentials.
+
+5. Wait until the dashboard fully loads.
+
+6. Press Enter in the terminal to begin data capture.
+
+## Output
+
+After successful execution, a file named output.json will be generated in the project root:
+```json
+[
+    {
+        "date": "2024-12-01",
+        "code": "AFF001",
+        "registrations": 14,
+        "ftds": 1,
+        "state": "AL"
+    }
+]
+```
